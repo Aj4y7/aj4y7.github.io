@@ -1,10 +1,10 @@
 +++
 date = '2025-12-19T12:00:00+00:00'
 draft = false
-title = "Extended Euclidean Algorithm: Deriving Bezout's Coefficients"
+title = "Extended Euclidean Algorithm: Deriving Bézout's Coefficients"
 tags = ["algorithms", "number-theory", "cpp"]
 categories = ["article"]
-summary = "Derivation and C++ implementation of the extended Euclidean algorithm and Bezout coefficients."
+summary = "Derivation and C++ implementation of the extended Euclidean algorithm and Bézout coefficients."
 math = true
 +++
 
@@ -20,14 +20,14 @@ To understand this article, you should be familiar with:
 
 ## Overview
 
-The Standard Euclidean Algorithm is used to find the Greatest Common Divisor (GCD) of two numbers. However, for many applications in number theory and competitive programming (like finding modular inverses), we need to find the integer coefficients that satisfy **Bezout Identity**.
+The Standard Euclidean Algorithm is used to find the Greatest Common Divisor (GCD) of two numbers. However, for many applications in number theory and competitive programming (like finding modular inverses), we need to find the integer coefficients that satisfy **Bézout's Identity**.
 
-## Bezout Identity
+## Bézout's Identity
 
-Bezout identity states that for any integers $a$ and $b$:
+Bézout's identity states that for any non-zero integers $a$ and $b$, there exist integers $x$ and $y$ such that:
 
 $$
-\exists \space x,y \in Z \space such \space that \space ax + by = gcd(a,b)
+ax + by = \gcd(a, b)
 $$
 
 Our goal is to find the pair $(x, y)$. We can achieve this by extending the Euclidean algorithm.
@@ -39,103 +39,86 @@ Our goal is to find the pair $(x, y)$. We can achieve this by extending the Eucl
 In the standard Euclidean algorithm, the recursion stops when $b = 0$. At this point, we have:
 
 $$
-a = gcd(a,b) \space and \space b = 0
+\gcd(a, 0) = a
 $$
 
-Substituting these into the equation $ax + by = gcd(a,b)$, we get:
+Substituting these into the equation $ax + by = \gcd(a, b)$, we get:
 
 $$
-a \cdot 1 + 0 \cdot 0 = gcd(a,b)
+a \cdot 1 + 0 \cdot 0 = a
 $$
 
-Thus, for the base case, we can say that $x = 1$ and $y = 0$ is true.
+Thus, for the base case, $x = 1$ and $y = 0$.
 
 ### 2. The Recursive Step
 
-Let us assume we found the coefficients $(x_{1}, y_{1})$ for the pair $(b, a \space mod \space b)$ in the recursive call. This satisfies the equation:
+Let us assume we have found the coefficients $(x_1, y_1)$ for the recursive call with the pair $(b, a \bmod b)$. This satisfies the equation:
 
 $$
-b \cdot x_{1} + (a \space mod \space b) \cdot y_{1} = g
+b \cdot x_1 + (a \bmod b) \cdot y_1 = \gcd(b, a \bmod b) = \gcd(a, b)
 $$
 
-We want to find the pair $(x,y)$ for the original inputs $(a,b)$ such that:
+We want to find the pair $(x, y)$ for the original inputs $(a, b)$ such that:
 
 $$
-a \cdot x + b \cdot y = g
+a \cdot x + b \cdot y = \gcd(a, b)
 $$
 
 #### Proving the Modulo Identity
 
-We can represent $a \space mod \space b$ using integer division. This follows directly from **Euclid's Division Lemma**:
-
-**Euclid's Division Lemma** states that for any integers $a$ and $b$ (with $b > 0$), there exist unique integers $q$ (quotient) and $r$ (remainder) such that:
+We can represent $a \bmod b$ using integer division. By **Euclid's Division Lemma**, for integers $a$ and $b$ ($b > 0$), there exist unique integers $q$ (quotient) and $r$ (remainder) such that:
 
 $$
 a = b \cdot q + r, \quad \text{where} \quad 0 \leq r < b
 $$
 
-Here, $r = a \space mod \space b$ and $q = \lfloor \frac{a}{b} \rfloor$.
-
-Rearranging the lemma to solve for $r$:
+Here, $r = a \bmod b$ and $q = \lfloor \frac{a}{b} \rfloor$. Rearranging for $r$:
 
 $$
-r = a - b \cdot q
+a \bmod b = a - \left\lfloor \frac{a}{b} \right\rfloor \cdot b
 $$
 
-Substituting $r = a \space mod \space b$ and $q = \lfloor \frac{a}{b} \rfloor$:
+Substituting this into our recursive equation:
 
 $$
-a \space mod \space b = a - \lfloor \frac{a}{b} \rfloor \cdot b
+\gcd(a, b) = b \cdot x_1 + \left( a - \left\lfloor \frac{a}{b} \right\rfloor \cdot b \right) \cdot y_1
 $$
 
-This identity allows us to substitute the modulo operation in our recursive equation.
-
-Substituting this expression back into the coefficient equation of $(x_{1}, y_{1})$ gives:
+Expanding and regrouping terms by $a$ and $b$:
 
 $$
-g = b \cdot x_{1} + (a \space mod \space b) \cdot y_{1}
-$$
-
-$$
-g = b \cdot x_{1} + \left( a - \lfloor \frac{a}{b} \rfloor \cdot b \right) \cdot y_{1}
-$$
-
-Now, we rearrange the terms to group them by $a$ and $b$:
-
-$$
-g = b \cdot x_{1} + a \cdot y_{1} - b \cdot \lfloor \frac{a}{b} \rfloor \cdot y_{1}
-$$
-
-$$
-\implies g = a \cdot y_{1} + b \cdot \left( x_{1} - y_{1} \cdot \lfloor \frac{a}{b} \rfloor \right)
+\gcd(a, b) = a \cdot y_1 + b \cdot \left( x_1 - y_1 \cdot \left\lfloor \frac{a}{b} \right\rfloor \right)
 $$
 
 ### 3. Comparing Coefficients
 
-By comparing the rearranged equation with our target $a \cdot x + b \cdot y = g$, we get the recurrence relation:
+By comparing this rearranged equation with our target form $a \cdot x + b \cdot y = \gcd(a, b)$, we obtain the recurrence relations:
 
 $$
-x = y_{1} \space and \space y = x_{1} - y_{1} \cdot \lfloor \frac{a}{b} \rfloor
+x = y_1
+$$
+
+$$
+y = x_1 - y_1 \cdot \left\lfloor \frac{a}{b} \right\rfloor
 $$
 
 ## Implementation
 
-Below is the C++ implementation. We use pass-by-reference to update `x` and `y` as the recursion unwinds.
+Below is the C++ implementation. We use pass-by-reference to update `x` and `y` cleanly as the recursion unwinds.
 
 ```cpp
-int gcd(int a, int b, int& x, int& y) {
-    // Base Case
+#include <iostream>
+
+long long extendedGCD(long long a, long long b, long long& x, long long& y) {
     if (b == 0) {
         x = 1;
         y = 0;
         return a;
     }
 
-    // Recursive Step: Solve for (b, a%b)
-    int x1, y1;
-    int d = gcd(b, a % b, x1, y1);
+    long long x1, y1;
+    long long d = extendedGCD(b, a % b, x1, y1);
 
-    // Update coefficients using the derived formulas
     x = y1;
     y = x1 - y1 * (a / b);
 
@@ -145,9 +128,9 @@ int gcd(int a, int b, int& x, int& y) {
 
 ## Applications
 
-The Extended Euclidean Algorithm has numerous applications across computer science and mathematics:
+The Extended Euclidean Algorithm has numerous critical applications across computer science and mathematics:
 
-- Modular Multiplicative Inverse
+- Finding Modular Multiplicative Inverses
 - Solving Linear Diophantine Equations
-- Chinese Remainder Theorem
+- The Chinese Remainder Theorem
 - Combinatorial Optimization and Integer Linear Programming

@@ -1,368 +1,52 @@
-<!DOCTYPE html>
-<html lang="en-us"
-  dir="ltr">
-
-<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
-  <meta charset="utf-8">
-<meta name="viewport" content="width=device-width">
-<meta name="google-site-verification" content="DoUqmBmshockrr4cKDD-Peofuv_IHlME-zYaS0xBgIM" />
-
-
-
-
-
-
-
-
-    
-
-
-
-
-
-
-<link rel="icon" type="image/ico" href="http://localhost:1313/favicon.ico">
-<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="http://localhost:1313/android-chrome-192x192.png">
-<link rel="apple-touch-icon" sizes="180x180" href="http://localhost:1313/apple-touch-icon.png">
-
-<meta name="description" content=""/>
-
-
-
-<title>
-    
-    Extended Euclidean Algorithm: Deriving Bezout&#39;s Coefficients | Ajay
-    
-</title>
-
-<link rel="canonical" href="http://localhost:1313/blogs/extended-euclidean-algorithm/"/>
-
-<meta property="og:url" content="http://localhost:1313/blogs/extended-euclidean-algorithm/" />
-<meta property="og:site_name" content="Ajay" />
-<meta property="og:title" content="Extended Euclidean Algorithm: Deriving Bezout&#39;s Coefficients" /> <meta property="og:description" content="Derivation and C&#43;&#43; implementation of the extended Euclidean algorithm and Bezout coefficients.">
-<meta property="og:locale" content="en_us" />
-<meta property="og:type" content="article" />
-<meta property="article:section" content="blogs" /> <meta property="article:published_time" content="2025-12-19T12:00:00+00:00"> <meta
-property="article:modified_time" content="2025-12-19T12:00:00+00:00">
-<meta property="article:tag" content="Algorithms" />
-<meta property="article:tag" content="Number-Theory" />
-<meta property="article:tag" content="Cpp" />
-
-
-
-
-
-
-
-
-<link rel="stylesheet" href="/assets/combined.min.5f79456247b9b865dba292c19ed70717089fcc0128a40b51a6a8c482d3111533.css" media="all">
-
-
-
-
-
-
-
-
-
-
-
-    
-
-
-
-
-</head>
-
-<body class="light">
-
-  <div class="content">
-    
-    <header>
-      
-
-<div class="header">
-
-    
-
-    <h1 class="header-title">
-        <a href="http://localhost:1313/">Ajay</a>
-    </h1>
-
-    <div class="header-menu">
-        
-
-        
-    </div>
-
-    
-
-</div>
-
-    </header>
-    
-
-    <main class="main">
-      
-
-
-
-
-<div class="breadcrumbs"><a href="/">Home</a><span class="breadcrumbs-separator">/</span><a href="/blogs/">articles</a><span class="breadcrumbs-separator">/</span>
-        <a href="/blogs/extended-euclidean-algorithm/">Extended Euclidean Algorithm: Deriving Bezout&#39;s Coefficients</a></div>
-
-
-<div >
-  <article>
-    <header class="single-intro-container">
-        
-        <h1 class="single-title">Extended Euclidean Algorithm: Deriving Bezout&#39;s Coefficients</h1>
-        <p class="single-summary">Derivation and C++ implementation of the extended Euclidean algorithm and Bezout coefficients.</p>
-        
-        <div class="single-subsummary">
-          
-          <div>
-            
-            <p class="single-date">
-              <time datetime="2025-12-19T12:00:00&#43;00:00">December 19, 2025</time>
-            </p>
-          </div>
-        </div>
-        
-    </header>
-    
-    <div class="single-content">
-      <h1 class="heading" id="extended-euclidean-algorithm">
-  Extended Euclidean Algorithm
-  <a class="anchor" href="#extended-euclidean-algorithm">#</a>
-</h1>
-<h2 class="heading" id="prerequisites">
-  Prerequisites
-  <a class="anchor" href="#prerequisites">#</a>
-</h2>
-<p>To understand this article, you should be familiar with:</p>
-<ul>
-<li><strong>Standard Euclidean Algorithm</strong>: The basic algorithm for finding the Greatest Common Divisor (GCD) of two integers using the property that $\gcd(a, b) = \gcd(b, a \bmod b)$.</li>
-<li><strong>Basic Number Theory</strong>: Understanding of divisibility, GCD, and modular arithmetic.</li>
-<li><strong>Recursion</strong>: Comfort with recursive algorithms and how they unwind.</li>
-</ul>
-<h2 class="heading" id="overview">
-  Overview
-  <a class="anchor" href="#overview">#</a>
-</h2>
-<p>The Standard Euclidean Algorithm is used to find the Greatest Common Divisor (GCD) of two numbers. However, for many applications in number theory and competitive programming (like finding modular inverses), we need to find the integer coefficients that satisfy <strong>Bezout Identity</strong>.</p>
-<h2 class="heading" id="bezout-identity">
-  Bezout Identity
-  <a class="anchor" href="#bezout-identity">#</a>
-</h2>
-<p>Bezout identity states that for any integers $a$ and $b$:</p>
-<p>$$
-\exists \space x,y \in Z \space such \space that \space ax + by = gcd(a,b)
-$$</p>
-<p>Our goal is to find the pair $(x, y)$. We can achieve this by extending the Euclidean algorithm.</p>
-<h2 class="heading" id="derivation">
-  Derivation
-  <a class="anchor" href="#derivation">#</a>
-</h2>
-<h3 class="heading" id="1-the-base-case">
-  1. The Base Case
-  <a class="anchor" href="#1-the-base-case">#</a>
-</h3>
-<p>In the standard Euclidean algorithm, the recursion stops when $b = 0$. At this point, we have:</p>
-<p>$$
-a = gcd(a,b) \space and \space b = 0
-$$</p>
-<p>Substituting these into the equation $ax + by = gcd(a,b)$, we get:</p>
-<p>$$
-a \cdot 1 + 0 \cdot 0 = gcd(a,b)
-$$</p>
-<p>Thus, for the base case, we can say that $x = 1$ and $y = 0$ is true.</p>
-<h3 class="heading" id="2-the-recursive-step">
-  2. The Recursive Step
-  <a class="anchor" href="#2-the-recursive-step">#</a>
-</h3>
-<p>Let us assume we found the coefficients $(x_{1}, y_{1})$ for the pair $(b, a \space mod \space b)$ in the recursive call. This satisfies the equation:</p>
-<p>$$
-b \cdot x_{1} + (a \space mod \space b) \cdot y_{1} = g
-$$</p>
-<p>We want to find the pair $(x,y)$ for the original inputs $(a,b)$ such that:</p>
-<p>$$
-a \cdot x + b \cdot y = g
-$$</p>
-<h4 class="heading" id="proving-the-modulo-identity">
-  Proving the Modulo Identity
-  <a class="anchor" href="#proving-the-modulo-identity">#</a>
-</h4>
-<p>We can represent $a \space mod \space b$ using integer division. This follows directly from <strong>Euclid&rsquo;s Division Lemma</strong>:</p>
-<p><strong>Euclid&rsquo;s Division Lemma</strong> states that for any integers $a$ and $b$ (with $b &gt; 0$), there exist unique integers $q$ (quotient) and $r$ (remainder) such that:</p>
-<p>$$
+<!doctype html><html lang=en-us dir=ltr><head><meta charset=utf-8><meta name=viewport content="width=device-width"><meta name=google-site-verification content="DoUqmBmshockrr4cKDD-Peofuv_IHlME-zYaS0xBgIM"><link rel=icon type=image/ico href=https://aj4y7.github.io/favicon.ico><link rel=icon type=image/png sizes=16x16 href=https://aj4y7.github.io/favicon-16x16.png><link rel=icon type=image/png sizes=32x32 href=https://aj4y7.github.io/favicon-32x32.png><link rel=icon type=image/png sizes=192x192 href=https://aj4y7.github.io/android-chrome-192x192.png><link rel=apple-touch-icon sizes=180x180 href=https://aj4y7.github.io/apple-touch-icon.png><meta name=description content><title>Extended Euclidean Algorithm: Deriving Bézout's Coefficients | Ajay</title><link rel=canonical href=https://aj4y7.github.io/blogs/extended-euclidean-algorithm/><meta property="og:url" content="https://aj4y7.github.io/blogs/extended-euclidean-algorithm/"><meta property="og:site_name" content="Ajay"><meta property="og:title" content="Extended Euclidean Algorithm: Deriving Bézout's Coefficients"><meta property="og:description" content="Derivation and C++ implementation of the extended Euclidean algorithm and Bézout coefficients."><meta property="og:locale" content="en_us"><meta property="og:type" content="article"><meta property="article:section" content="blogs"><meta property="article:published_time" content="2025-12-19T12:00:00+00:00"><meta property="article:modified_time" content="2025-12-19T12:00:00+00:00"><meta property="article:tag" content="Algorithms"><meta property="article:tag" content="Number-Theory"><meta property="article:tag" content="Cpp"><link rel=stylesheet href=/assets/combined.min.5f79456247b9b865dba292c19ed70717089fcc0128a40b51a6a8c482d3111533.css media=all></head><body class=light><div class=content><header><div class=header><h1 class=header-title><a href=https://aj4y7.github.io/>Ajay</a></h1><div class=header-menu></div></div></header><main class=main><div class=breadcrumbs><a href=/>Home</a><span class=breadcrumbs-separator>/</span><a href=/blogs/>articles</a><span class=breadcrumbs-separator>/</span>
+<a href=/blogs/extended-euclidean-algorithm/>Extended Euclidean Algorithm: Deriving Bézout's Coefficients</a></div><div><article><header class=single-intro-container><h1 class=single-title>Extended Euclidean Algorithm: Deriving Bézout's Coefficients</h1><p class=single-summary>Derivation and C++ implementation of the extended Euclidean algorithm and Bézout coefficients.</p><div class=single-subsummary><div><p class=single-date><time datetime=2025-12-19T12:00:00+00:00>December 19, 2025</time></p></div></div></header><div class=single-content><h1 class=heading id=extended-euclidean-algorithm>Extended Euclidean Algorithm
+<a class=anchor href=#extended-euclidean-algorithm>#</a></h1><h2 class=heading id=prerequisites>Prerequisites
+<a class=anchor href=#prerequisites>#</a></h2><p>To understand this article, you should be familiar with:</p><ul><li><strong>Standard Euclidean Algorithm</strong>: The basic algorithm for finding the Greatest Common Divisor (GCD) of two integers using the property that $\gcd(a, b) = \gcd(b, a \bmod b)$.</li><li><strong>Basic Number Theory</strong>: Understanding of divisibility, GCD, and modular arithmetic.</li><li><strong>Recursion</strong>: Comfort with recursive algorithms and how they unwind.</li></ul><h2 class=heading id=overview>Overview
+<a class=anchor href=#overview>#</a></h2><p>The Standard Euclidean Algorithm is used to find the Greatest Common Divisor (GCD) of two numbers. However, for many applications in number theory and competitive programming (like finding modular inverses), we need to find the integer coefficients that satisfy <strong>Bézout&rsquo;s Identity</strong>.</p><h2 class=heading id=bézouts-identity>Bézout&rsquo;s Identity
+<a class=anchor href=#b%c3%a9zouts-identity>#</a></h2><p>Bézout&rsquo;s identity states that for any non-zero integers $a$ and $b$, there exist integers $x$ and $y$ such that:</p><p>$$
+ax + by = \gcd(a, b)
+$$</p><p>Our goal is to find the pair $(x, y)$. We can achieve this by extending the Euclidean algorithm.</p><h2 class=heading id=derivation>Derivation
+<a class=anchor href=#derivation>#</a></h2><h3 class=heading id=1-the-base-case>1. The Base Case
+<a class=anchor href=#1-the-base-case>#</a></h3><p>In the standard Euclidean algorithm, the recursion stops when $b = 0$. At this point, we have:</p><p>$$
+\gcd(a, 0) = a
+$$</p><p>Substituting these into the equation $ax + by = \gcd(a, b)$, we get:</p><p>$$
+a \cdot 1 + 0 \cdot 0 = a
+$$</p><p>Thus, for the base case, $x = 1$ and $y = 0$.</p><h3 class=heading id=2-the-recursive-step>2. The Recursive Step
+<a class=anchor href=#2-the-recursive-step>#</a></h3><p>Let us assume we have found the coefficients $(x_1, y_1)$ for the recursive call with the pair $(b, a \bmod b)$. This satisfies the equation:</p><p>$$
+b \cdot x_1 + (a \bmod b) \cdot y_1 = \gcd(b, a \bmod b) = \gcd(a, b)
+$$</p><p>We want to find the pair $(x, y)$ for the original inputs $(a, b)$ such that:</p><p>$$
+a \cdot x + b \cdot y = \gcd(a, b)
+$$</p><h4 class=heading id=proving-the-modulo-identity>Proving the Modulo Identity
+<a class=anchor href=#proving-the-modulo-identity>#</a></h4><p>We can represent $a \bmod b$ using integer division. By <strong>Euclid&rsquo;s Division Lemma</strong>, for integers $a$ and $b$ ($b > 0$), there exist unique integers $q$ (quotient) and $r$ (remainder) such that:</p><p>$$
 a = b \cdot q + r, \quad \text{where} \quad 0 \leq r &lt; b
-$$</p>
-<p>Here, $r = a \space mod \space b$ and $q = \lfloor \frac{a}{b} \rfloor$.</p>
-<p>Rearranging the lemma to solve for $r$:</p>
-<p>$$
-r = a - b \cdot q
-$$</p>
-<p>Substituting $r = a \space mod \space b$ and $q = \lfloor \frac{a}{b} \rfloor$:</p>
-<p>$$
-a \space mod \space b = a - \lfloor \frac{a}{b} \rfloor \cdot b
-$$</p>
-<p>This identity allows us to substitute the modulo operation in our recursive equation.</p>
-<p>Substituting this expression back into the coefficient equation of $(x_{1}, y_{1})$ gives:</p>
-<p>$$
-g = b \cdot x_{1} + (a \space mod \space b) \cdot y_{1}
-$$</p>
-<p>$$
-g = b \cdot x_{1} + \left( a - \lfloor \frac{a}{b} \rfloor \cdot b \right) \cdot y_{1}
-$$</p>
-<p>Now, we rearrange the terms to group them by $a$ and $b$:</p>
-<p>$$
-g = b \cdot x_{1} + a \cdot y_{1} - b \cdot \lfloor \frac{a}{b} \rfloor \cdot y_{1}
-$$</p>
-<p>$$
-\implies g = a \cdot y_{1} + b \cdot \left( x_{1} - y_{1} \cdot \lfloor \frac{a}{b} \rfloor \right)
-$$</p>
-<h3 class="heading" id="3-comparing-coefficients">
-  3. Comparing Coefficients
-  <a class="anchor" href="#3-comparing-coefficients">#</a>
-</h3>
-<p>By comparing the rearranged equation with our target $a \cdot x + b \cdot y = g$, we get the recurrence relation:</p>
-<p>$$
-x = y_{1} \space and \space y = x_{1} - y_{1} \cdot \lfloor \frac{a}{b} \rfloor
-$$</p>
-<h2 class="heading" id="implementation">
-  Implementation
-  <a class="anchor" href="#implementation">#</a>
-</h2>
-<p>Below is the C++ implementation. We use pass-by-reference to update <code>x</code> and <code>y</code> as the recursion unwinds.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span><span style="color:#66d9ef">int</span> <span style="color:#a6e22e">gcd</span>(<span style="color:#66d9ef">int</span> a, <span style="color:#66d9ef">int</span> b, <span style="color:#66d9ef">int</span><span style="color:#f92672">&amp;</span> x, <span style="color:#66d9ef">int</span><span style="color:#f92672">&amp;</span> y) {
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// Base Case
-</span></span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (b <span style="color:#f92672">==</span> <span style="color:#ae81ff">0</span>) {
-</span></span><span style="display:flex;"><span>        x <span style="color:#f92672">=</span> <span style="color:#ae81ff">1</span>;
-</span></span><span style="display:flex;"><span>        y <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span>;
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> a;
-</span></span><span style="display:flex;"><span>    }
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// Recursive Step: Solve for (b, a%b)
-</span></span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">int</span> x1, y1;
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">int</span> d <span style="color:#f92672">=</span> gcd(b, a <span style="color:#f92672">%</span> b, x1, y1);
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e">// Update coefficients using the derived formulas
-</span></span></span><span style="display:flex;"><span>    x <span style="color:#f92672">=</span> y1;
-</span></span><span style="display:flex;"><span>    y <span style="color:#f92672">=</span> x1 <span style="color:#f92672">-</span> y1 <span style="color:#f92672">*</span> (a <span style="color:#f92672">/</span> b);
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> d;
-</span></span><span style="display:flex;"><span>}
-</span></span></code></pre></div><h2 class="heading" id="applications">
-  Applications
-  <a class="anchor" href="#applications">#</a>
-</h2>
-<p>The Extended Euclidean Algorithm has numerous applications across computer science and mathematics:</p>
-<ul>
-<li>Modular Multiplicative Inverse</li>
-<li>Solving Linear Diophantine Equations</li>
-<li>Chinese Remainder Theorem</li>
-<li>Combinatorial Optimization and Integer Linear Programming</li>
-</ul>
-
-    </div>
-  </article>
-
-  
-
-  
-
-  
-  
-
-<div class="single-pagination">
-    <hr />
-
-    <div class="flexnowrap">
-
-        <div class="single-pagination-prev">
-            
-            <div class="single-pagination-container-prev">
-                <div class="single-pagination-text">←</div>
-                <div class="single-pagination-text">
-                    <a href="/blogs/devordsa/">
-                        DSA or Dev: A Beginner&#39;s Guide
-                    </a>
-                </div>
-            </div>
-            
-        </div>
-
-        <div class="single-pagination-next">
-            
-        </div>
-
-    </div>
-
-    <hr />
-</div>
-
-
-
-  
-
-  
-
-  
-  <div class="back-to-top">
-    <a href="#top">
-      back to top
-    </a>
-  </div>
-  
-
-</div>
-
-
-    </main>
-  </div>
-
-  
-  
-
-
-
-
-
-    
-
-
-
-
-  
-
-  
-  <link rel="stylesheet" 
-  href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
-  
-<script defer 
-  src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
-
-<script defer
-  src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"
-  onload="renderMathInElement(document.body);"></script>
-
-<script>
-  document.addEventListener("DOMContentLoaded", function () {
-    renderMathInElement(document.body, {
-      delimiters: [
-        { left: "$$", right: "$$", display: true },
-        { left: "$", right: "$", display: false }
-      ]
-    });
-  });
-</script>
-  
-
-  
-  <script defer src="/js/copy-code.js"></script>
-  
-</body>
-</html>
+$$</p><p>Here, $r = a \bmod b$ and $q = \lfloor \frac{a}{b} \rfloor$. Rearranging for $r$:</p><p>$$
+a \bmod b = a - \left\lfloor \frac{a}{b} \right\rfloor \cdot b
+$$</p><p>Substituting this into our recursive equation:</p><p>$$
+\gcd(a, b) = b \cdot x_1 + \left( a - \left\lfloor \frac{a}{b} \right\rfloor \cdot b \right) \cdot y_1
+$$</p><p>Expanding and regrouping terms by $a$ and $b$:</p><p>$$
+\gcd(a, b) = a \cdot y_1 + b \cdot \left( x_1 - y_1 \cdot \left\lfloor \frac{a}{b} \right\rfloor \right)
+$$</p><h3 class=heading id=3-comparing-coefficients>3. Comparing Coefficients
+<a class=anchor href=#3-comparing-coefficients>#</a></h3><p>By comparing this rearranged equation with our target form $a \cdot x + b \cdot y = \gcd(a, b)$, we obtain the recurrence relations:</p><p>$$
+x = y_1
+$$</p><p>$$
+y = x_1 - y_1 \cdot \left\lfloor \frac{a}{b} \right\rfloor
+$$</p><h2 class=heading id=implementation>Implementation
+<a class=anchor href=#implementation>#</a></h2><p>Below is the C++ implementation. We use pass-by-reference to update <code>x</code> and <code>y</code> cleanly as the recursion unwinds.</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-cpp data-lang=cpp><span style=display:flex><span><span style=color:#75715e>#include</span> <span style=color:#75715e>&lt;iostream&gt;</span><span style=color:#75715e>
+</span></span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>long</span> <span style=color:#66d9ef>long</span> <span style=color:#a6e22e>extendedGCD</span>(<span style=color:#66d9ef>long</span> <span style=color:#66d9ef>long</span> a, <span style=color:#66d9ef>long</span> <span style=color:#66d9ef>long</span> b, <span style=color:#66d9ef>long</span> <span style=color:#66d9ef>long</span><span style=color:#f92672>&amp;</span> x, <span style=color:#66d9ef>long</span> <span style=color:#66d9ef>long</span><span style=color:#f92672>&amp;</span> y) {
+</span></span><span style=display:flex><span>    <span style=color:#66d9ef>if</span> (b <span style=color:#f92672>==</span> <span style=color:#ae81ff>0</span>) {
+</span></span><span style=display:flex><span>        x <span style=color:#f92672>=</span> <span style=color:#ae81ff>1</span>;
+</span></span><span style=display:flex><span>        y <span style=color:#f92672>=</span> <span style=color:#ae81ff>0</span>;
+</span></span><span style=display:flex><span>        <span style=color:#66d9ef>return</span> a;
+</span></span><span style=display:flex><span>    }
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>    <span style=color:#66d9ef>long</span> <span style=color:#66d9ef>long</span> x1, y1;
+</span></span><span style=display:flex><span>    <span style=color:#66d9ef>long</span> <span style=color:#66d9ef>long</span> d <span style=color:#f92672>=</span> extendedGCD(b, a <span style=color:#f92672>%</span> b, x1, y1);
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>    x <span style=color:#f92672>=</span> y1;
+</span></span><span style=display:flex><span>    y <span style=color:#f92672>=</span> x1 <span style=color:#f92672>-</span> y1 <span style=color:#f92672>*</span> (a <span style=color:#f92672>/</span> b);
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>    <span style=color:#66d9ef>return</span> d;
+</span></span><span style=display:flex><span>}
+</span></span></code></pre></div><h2 class=heading id=applications>Applications
+<a class=anchor href=#applications>#</a></h2><p>The Extended Euclidean Algorithm has numerous critical applications across computer science and mathematics:</p><ul><li>Finding Modular Multiplicative Inverses</li><li>Solving Linear Diophantine Equations</li><li>The Chinese Remainder Theorem</li><li>Combinatorial Optimization and Integer Linear Programming</li></ul></div></article><div class=single-pagination><hr><div class=flexnowrap><div class=single-pagination-prev><div class=single-pagination-container-prev><div class=single-pagination-text>←</div><div class=single-pagination-text><a href=/blogs/devordsa/>DSA or Dev: A Beginner's Guide</a></div></div></div><div class=single-pagination-next></div></div><hr></div><div class=back-to-top><a href=#top>back to top</a></div></div></main></div><link rel=stylesheet href=https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css><script defer src=https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js></script><script defer src=https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js onload=renderMathInElement(document.body)></script><script>document.addEventListener("DOMContentLoaded",function(){renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:!0},{left:"$",right:"$",display:!1}]})})</script><script defer src=/js/copy-code.js></script></body></html>
