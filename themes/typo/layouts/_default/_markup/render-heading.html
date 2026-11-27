@@ -1,4 +1,4 @@
-<h{{ .Level }} class="heading" id="{{ .Anchor }}">
-  {{ .Text }}
-  <a class="anchor" href="#{{ .Anchor }}">#</a>
+<h{{ .Level }} class="heading" id="{{ .Anchor | safeURL }}">
+  {{ .Text | safeHTML }}
+  <a class="anchor" href="#{{ .Anchor | safeURL }}">#</a>
 </h{{ .Level }}>

@@ -1,138 +1,304 @@
 :root {
-  --paper: #ffffff;
-  --ink: #242424;
-  --quiet: #5c5c5c;
-  --rule: #d6d6d6;
-  --wash: #f4f4f4;
-  --link: #245b90;
-  --link-hover: #174772;
-  --visited: #66507b;
+    --paper: #ffffff;
+    --ink: #242424;
+    --quiet: #5c5c5c;
+    --rule: #d6d6d6;
+    --wash: #f4f4f4;
+    --link: #245b90;
+    --link-hover: #174772;
+    --visited: #66507b;
 
-  --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+    --sans:
+        system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
 
-  --content-primary: var(--ink);
-  --content-secondary: var(--quiet);
-  --background: var(--paper);
-  --code-background: var(--wash);
-  --code-border: var(--rule);
+    --content-primary: var(--ink);
+    --content-secondary: var(--quiet);
+    --background: var(--paper);
+    --code-background: var(--wash);
+    --code-border: var(--rule);
 
-  --main-width: 700px;
-  --main-padding: 1.5rem;
-  --font-body: var(--sans);
-  --font-mono: var(--mono);
-  --p-font-size: 1rem;
-  --p-line-height: 1.6;
+    --main-width: 700px;
+    --main-padding: 1.5rem;
+    --font-body: var(--sans);
+    --font-mono: var(--mono);
+    --p-font-size: 1rem;
+    --p-line-height: 1.65;
 }
 
 *,
 *::before,
 *::after {
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
 
 html {
-  background: var(--paper);
-  scroll-behavior: auto;
+    background: var(--paper);
+    scroll-behavior: auto;
 }
 
 body {
-  max-width: var(--main-width);
-  margin: 0 auto;
-  padding: 3rem var(--main-padding) 5rem;
-  background: var(--paper);
-  color: var(--ink);
-  font: var(--p-font-size)/var(--p-line-height) var(--sans);
-  text-align: left;
-  text-rendering: optimizeLegibility;
+    max-width: var(--main-width);
+    margin: 0 auto;
+    padding: 3rem var(--main-padding) 5rem;
+    background: var(--paper);
+    color: var(--ink);
+    font: var(--p-font-size)/var(--p-line-height) var(--sans);
+    text-align: left;
+    text-rendering: optimizeLegibility;
 }
 
 .content {
-  min-height: auto !important;
+    min-height: auto !important;
 }
 
 main {
-  min-width: 0;
+    min-width: 0;
 }
 
+/* Links */
 a {
-  color: var(--link);
-  text-decoration: underline;
-  text-underline-offset: 0.14em;
-  text-decoration-thickness: 1px;
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 0.14em;
+    text-decoration-thickness: 1px;
 }
 
 a:visited {
-  color: var(--visited);
+    color: var(--visited);
 }
 
 a:hover {
-  color: var(--link-hover);
-  text-decoration-thickness: 2px;
+    color: var(--link-hover);
+    text-decoration-thickness: 2px;
 }
 
 a:focus-visible {
-  outline: 2px solid var(--link-hover);
-  outline-offset: 3px;
+    outline: 2px solid var(--link-hover);
+    outline-offset: 3px;
 }
 
+/* Headings */
 h1,
 h2,
-h3 {
-  font-family: var(--sans);
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: -0.025em;
-  color: var(--ink);
+h3,
+h4 {
+    font-family: var(--sans);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--ink);
 }
 
-.home h1 {
-  margin: 0 0 1rem;
-  font-size: clamp(2rem, 5vw, 2.25rem);
-  font-weight: 500;
+.home h1,
+.single-title {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.85rem, 4.5vw, 2.25rem);
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.single-summary {
+    margin: 0 0 0.75rem;
+    color: var(--quiet);
+    font-size: 1.05rem;
+    line-height: 1.5;
+}
+
+.single-date,
+.breadcrumbs {
+    color: var(--quiet);
+    font-size: 0.875rem;
+}
+
+.single-intro-container {
+    margin-bottom: 2rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--rule);
+}
+
+/* Article & Home typography */
+.single-content h1 {
+    display: none; /* Prevents duplicate H1 if one exists inside markdown */
+}
+
+.single-content h2 {
+    margin: 2.25rem 0 0.75rem;
+    font-size: 1.4rem;
+}
+
+.single-content h3 {
+    margin: 1.75rem 0 0.5rem;
+    font-size: 1.15rem;
+}
+
+.single-content h4 {
+    margin: 1.25rem 0 0.4rem;
+    font-size: 1rem;
+    color: var(--quiet);
 }
 
 .home .heading .anchor {
-  display: none;
+    display: none;
 }
 
-.home p {
-  margin: 0 0 1rem;
-  font-size: var(--p-font-size);
-  line-height: var(--p-line-height);
-  text-align: left;
+.single-content .heading .anchor {
+    margin-left: 0.35rem;
+    color: var(--rule);
+    text-decoration: none;
+    opacity: 0;
+    transition:
+        opacity 0.15s ease,
+        color 0.15s ease;
 }
 
-.home ul {
-  list-style: disc;
-  margin: 0.5rem 0 1.5rem;
-  padding-left: 1.5rem;
+.single-content .heading:hover .anchor,
+.single-content .heading .anchor:focus-visible {
+    opacity: 1;
+    color: var(--quiet);
 }
 
-.home li {
-  margin: 0 0 0.4rem;
-  line-height: 1.55;
+.home p,
+.single-content p {
+    margin: 0 0 1.1rem;
+    font-size: var(--p-font-size);
+    line-height: var(--p-line-height);
+    text-align: left;
 }
 
-.home li:last-child {
-  margin-bottom: 0;
+.home ul,
+.single-content ul,
+.single-content ol {
+    margin: 0.5rem 0 1.35rem;
+    padding-left: 1.5rem;
 }
 
-.home code {
-  font-family: var(--mono);
-  font-size: 0.9em;
-  background: var(--wash);
-  padding: 0.1em 0.3em;
-  border-radius: 3px;
+.home ul,
+.single-content ul {
+    list-style: disc;
+}
+
+.home li,
+.single-content li {
+    margin: 0 0 0.45rem;
+    line-height: 1.6;
+}
+
+.home li:last-child,
+.single-content li:last-child {
+    margin-bottom: 0;
+}
+
+.single-content blockquote {
+    margin: 1.25rem 0;
+    padding: 0.25rem 0 0.25rem 1rem;
+    border-left: 3px solid var(--rule);
+    color: var(--quiet);
+}
+
+.single-content hr {
+    border: 0;
+    border-top: 1px solid var(--rule);
+    margin: 2rem 0;
+}
+
+/* Inline code */
+.home code,
+.single-content :not(pre) > code {
+    font-family: var(--mono);
+    font-size: 0.875em;
+    color: var(--ink);
+    background: var(--wash);
+    border: 1px solid #e5e5e5;
+    padding: 0.12em 0.35em;
+    border-radius: 4px;
+}
+
+/* Code blocks & Chroma overrides */
+.highlight {
+    position: relative;
+    margin: 1.5rem 0;
+    background: var(--code-background);
+    border: 1px solid var(--code-border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.highlight pre {
+    margin: 0 !important;
+    padding: 1.15rem 1.25rem !important;
+    padding-right: 4.5rem !important; /* Room for copy button */
+    background-color: var(--code-background) !important;
+    color: var(--ink) !important;
+    border: none !important;
+    border-radius: 0 !important;
+    overflow-x: auto;
+    font-family: var(--mono);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    tab-size: 4;
+}
+
+.highlight pre code {
+    display: block;
+    min-width: max-content; /* Fixes Chroma flex-line horizontal clipping */
+    background-color: transparent !important;
+    color: inherit !important;
+    border: none !important;
+    padding: 0 !important;
+    font-family: inherit;
+    font-size: inherit;
+}
+
+/* Copy code button */
+.copy-code-button {
+    position: absolute;
+    top: 0.65rem;
+    right: 0.65rem;
+    z-index: 2;
+    padding: 0.25rem 0.55rem;
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    line-height: 1.2;
+    color: var(--quiet) !important;
+    background-color: var(--paper) !important;
+    border: 1px solid var(--rule) !important;
+    border-radius: 5px;
+    cursor: pointer;
+    transition:
+        color 0.15s ease,
+        border-color 0.15s ease,
+        background-color 0.15s ease;
+}
+
+.copy-code-button:hover {
+    color: var(--ink) !important;
+    border-color: var(--quiet) !important;
+    background-color: var(--paper) !important;
+}
+
+/* KaTeX display math */
+.katex-display {
+    margin: 1.35rem 0 !important;
+    padding: 0.25rem 0;
+    overflow-x: auto;
+    overflow-y: hidden;
 }
 
 @media (max-width: 640px) {
-  body {
-    padding: 2rem 1rem 3.5rem;
-    font-size: 0.9375rem;
-  }
+    body {
+        padding: 2rem 1rem 3.5rem;
+        font-size: 0.9375rem;
+    }
 
-  .home h1 {
-    font-size: 1.75rem;
-  }
+    .home h1,
+    .single-title {
+        font-size: 1.75rem;
+    }
+
+    .highlight pre {
+        padding: 1rem !important;
+        padding-right: 4rem !important;
+        font-size: 0.8125rem;
+    }
 }
