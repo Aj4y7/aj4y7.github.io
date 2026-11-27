@@ -2,9 +2,9 @@
 title: "Ajay"
 ---
 
-# Ajay
+# Ajay Kumar Mishra
 
-I'm a computer science student interested in C++, systems programming, and algorithms.
+I'm a sophomore interested in C++, systems programming, and algorithms.
 
 Lately, I've been building real-time numerical simulations--working through the math, implementing solvers in C++, and profiling memory layouts and multi-core scaling with OpenMP. Alongside that, I regularly work on algorithmic problem solving and discrete mathematics.
 
